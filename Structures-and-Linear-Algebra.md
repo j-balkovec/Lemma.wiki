@@ -160,8 +160,9 @@ rather than assigning a generic rank.
 A square matrix whose entries are polynomials in exactly one parameter, with a
 determinant affine in that parameter, returns a case split
 ([v0.10](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.10.md)): full rank where the determinant is nonzero, and
-the exact rank at its single root. Select a branch with `At`; every other
-consumer rejects the split. Inherited requirements are shown with each branch.
+the exact rank at its single root. Select a branch with `At`, or use the bounded
+scalar arithmetic described in [v0.13](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.13.md). Inherited
+requirements are shown with each branch.
 Any other symbolic matrix (rectangular, several parameters, nonpolynomial
 entries, or a determinant that is constant or of higher degree) is a located
 limitation error.
@@ -380,6 +381,26 @@ Sum all scalar entries of a vector or matrix. Accepts vector or matrix scalar en
 
 ```lemma
 Total(Vector([1,2])) # => 3
+```
+
+## `Trapz`
+
+<!-- catalog: Trapz -->
+
+**Signature:** `Trapz(x, y)`. **Category:** function.
+
+Integrate the piecewise-linear interpolant through two equal-length vectors of
+exact rational samples. Coordinates must be strictly increasing. The returned
+area is exact for that interpolant; it does not estimate the error against an
+unknown underlying function. Requirements on supported inputs are retained.
+See [v0.16](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.16.md) for resource and input limits.
+
+**Backing:** exact rational trapezoid sums and Lemma-owned shape and order checks.
+
+**Related errors:** invalid sampled integration shape, coordinates, entries or size; see [diagnostics](https://github.com/j-balkovec/Lemma/wiki/Diagnostics).
+
+```lemma
+Trapz(Vector([0,1,3]), Vector([0,2,2])) # => 5
 ```
 
 ## `Mean`

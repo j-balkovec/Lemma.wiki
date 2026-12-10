@@ -14,6 +14,7 @@
 - [Algebra and solving](Algebra-and-Solving)
 - [Calculus](Calculus)
 - [Structures and linear algebra](Structures-and-Linear-Algebra)
+- [Exact mechanical quantities](Exact-Mechanical-Quantities)
 - [Logic and domains](Logic-and-Domains)
 - [Constants](Constants)
 - [Diagnostics](Diagnostics)

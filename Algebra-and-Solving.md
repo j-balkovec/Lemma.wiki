@@ -85,9 +85,14 @@ Factor(x^2-1) # => (x - 1)*(x + 1)
 
 <!-- catalog: Approx -->
 
-**Signature:** `Approx(expr)`. **Category:** function.
+**Signature:** `Approx(expr, digits?)`. **Category:** function.
 
-Approximate at 15 significant digits. 15 significant digits; conditional requirements are retained.
+`Approx(expr)` uses the existing 15-digit behavior and retains supported
+conditional requirements. `Approx(expr, digits)` requests 2–100 decimal digits
+of working precision for a direct exact finite real expression; bindings,
+nested special forms, approximate inputs and symbolic values are rejected.
+The requested precision is not a certified error bound. See
+[v0.14](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.14.md) for the restrictions and round-trip display.
 
 **Backing:** SymPy symbolic transforms and solve, with Lemma-owned form and scope checks.
 
@@ -95,6 +100,7 @@ Approximate at 15 significant digits. 15 significant digits; conditional require
 
 ```lemma
 Approx(1/2) # => Approx(0.5)
+Approx(1/2, 30) # => Approx(1/2, 30)
 ```
 
 ## `Solve`
@@ -127,6 +133,27 @@ points = Solve(x^2 + y^2 == 2, x == y, [x, y]) # => points: {x = -1, y = -1}, {x
 At(x*y + 1, points[2]) # => 2
 roots = Solve(x^2 == 4, x) # => roots: x = -2, x = 2
 roots[1] # => -2
+```
+
+## `RootBracket`
+
+<!-- catalog: RootBracket -->
+
+**Signature:** `RootBracket(expr, x, lower, upper, steps)`. **Category:** function.
+
+Bisect a restricted rational-coefficient polynomial on an exact rational
+interval. Returns `[estimate, absolute_residual, lower, upper]` as exact
+rationals. A sign-changing bracket certifies at least one real root, not
+uniqueness; the residual is not a certified distance bound. The expression,
+bounds and step count are deliberately restricted; see [v0.15](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.15.md).
+
+**Backing:** exact polynomial evaluation and rational bisection.
+
+**Related errors:** invalid polynomial, precision, bounds or sign bracket; see [diagnostics](https://github.com/j-balkovec/Lemma/wiki/Diagnostics).
+
+```lemma
+RootBracket(x^2-2, x, 1, 2, 2) # => [11/8, 7/64, 5/4, 3/2]
+RootBracket(x-1, x, 0, 2, 5) # => [1, 0, 1, 1]
 ```
 
 ## `for`

@@ -26,10 +26,11 @@ Solve x^2 = 4 for x        # x = -2, x = 2
 | Simplification, substitution and solving | [Algebra](https://github.com/j-balkovec/Lemma/wiki/Algebra-and-Solving) |
 | Derivatives, integrals, limits, sums and ODEs | [Calculus](https://github.com/j-balkovec/Lemma/wiki/Calculus) |
 | Lists, vectors, matrices and linear algebra | [Structures](https://github.com/j-balkovec/Lemma/wiki/Structures-and-Linear-Algebra) |
+| Units, dimensional arithmetic and conversion | [Exact mechanical quantities](https://github.com/j-balkovec/Lemma/wiki/Exact-Mechanical-Quantities) |
 | Conditions, piecewise expressions and assumptions | [Logic and domains](https://github.com/j-balkovec/Lemma/wiki/Logic-and-Domains) |
 | Constants and error messages | [Constants](https://github.com/j-balkovec/Lemma/wiki/Constants) · [Diagnostics](https://github.com/j-balkovec/Lemma/wiki/Diagnostics) |
 
-The reference describes language **v0.12**, which is distinct from the VS Code
+The reference describes language **v0.17**, which is distinct from the VS Code
 extension version. Each reference example shows its expected result. The
 [documentation index](https://github.com/j-balkovec/Lemma/blob/main/docs/README.md)
 links to specifications, migration guides and the roadmap.
@@ -37,7 +38,7 @@ links to specifications, migration guides and the roadmap.
 ## What Lemma does—and does not do
 
 Lemma combines whiteboard-style notation, exact symbolic calculation, scoped
-assumptions and structured linear algebra. It reports unsupported cases and
+assumptions, structured linear algebra and bounded mechanical quantities. It reports unsupported cases and
 retains requirements where supported; it does not promise a closed form for
 every problem. Plotting, notebooks, arbitrary Python execution and formal proof
 checking are outside its current scope. See the

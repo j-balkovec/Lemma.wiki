@@ -159,6 +159,49 @@ Systems are solved only when the full exact solution set is certified ([v0.11](h
 | `The solution could not be verified.` | [Verifying the solution](https://github.com/j-balkovec/Lemma/blob/main/kernel/lemma_math/odes.py) | Lemma returns only solutions that provably satisfy the equation and its conditions. |
 | `The unknown function and its variable need different names.` | [Reading DSolve](https://github.com/j-balkovec/Lemma/blob/main/kernel/lemma_math/odes.py) | Write the unknown as y(t). |
 
+## Quantities
+
+The supported exact quantity and unit subset is described in
+[v0.17](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.17.md); unsupported consumers reject units rather than
+discarding them.
+
+| Diagnostic | How to proceed |
+| --- | --- |
+| `Quantity dimensions do not match.` | Add like dimensions or convert to a unit with matching dimensions. |
+| `Unknown or invalid unit expression.` | Use the supported contextual unit words and multiplicative unit syntax. |
+| `Invalid unit exponent.` or `Invalid quantity exponent.` | Use a literal unit exponent or exact quantity exponent between -16 and 16. |
+| `A quantity requires an exact rational scalar.` | Use an unconditional exact rational scalar. |
+| `This operation does not support quantities.` | Use supported dimensional arithmetic or explicitly extract a magnitude with `InUnit`. |
+| `Quantity dimension exceeds the exponent limit.` | Keep each resulting dimension exponent between -16 and 16. |
+| `Quantity magnitude exceeds the size limit.` | Use smaller exact rational values. |
+
+## Sampled integration
+
+`Trapz` integrates a stated piecewise-linear interpolation model; it does not
+estimate error against an unknown underlying function. See [v0.16](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.16.md).
+
+| Diagnostic | How to proceed |
+| --- | --- |
+| `Invalid sampled integration shape.` | Use equal-length vectors with at least two samples, within the allocation limit. |
+| `Sampled integration requires exact rational entries.` | Supply real rational coordinates and values without symbolic or approximate entries. |
+| `Sample coordinates must be strictly increasing.` | Sort paired samples by distinct, increasing coordinates. |
+| `Sampled integration input exceeds the rational size limit.` | Use fewer samples or smaller exact rational values. |
+
+## Root bracketing
+
+`RootBracket` accepts only the bounded exact-polynomial and rational-interval
+subset in [v0.15](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.15.md). A sign-changing bracket certifies at least
+one root, not uniqueness.
+
+| Diagnostic | How to proceed |
+| --- | --- |
+| `RootBracket requires a bounded rational polynomial.` | Use only the local variable and supported rational-polynomial syntax within the degree and resource limits. |
+| `RootBracket requires direct rational bounds.` | Use direct expressions of numeric literals, not bindings or calls. |
+| `RootBracket requires exact rational bounds.` | Use finite, exact rational endpoints without retained requirements. |
+| `Invalid root bracket.` | Put the lower endpoint strictly below the upper endpoint. |
+| `Root bracket does not change sign.` | Select endpoints with opposite polynomial signs or an endpoint that is exactly a root. |
+| `Invalid root-bracketing step count.` | Supply a literal integer from 1 through 128. |
+
 ## v0.12 syntax traps
 
 Spellings that used to be read silently as products or names are located errors ([v0.12](https://github.com/j-balkovec/Lemma/blob/main/docs/specs/v0.12.md)).
