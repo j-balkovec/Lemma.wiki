@@ -13,21 +13,21 @@ Solve x^2 = 4 for x        # x = -2, x = 2
 
 ## Start here
 
-1. [Install and run Lemma in VS Code](https://github.com/j-balkovec/Lemma/blob/main/docs/guides/vscode.md).
-2. [Learn the language with examples](https://github.com/j-balkovec/Lemma/blob/main/docs/guides/language.md).
-3. [Explore calculus workflows](https://github.com/j-balkovec/Lemma/blob/main/docs/guides/calculus.md) and [requirements and case splits](https://github.com/j-balkovec/Lemma/blob/main/docs/guides/requirements.md).
+1. [Install and run Lemma in VS Code](https://github.com/j-balkovec/Lemma/wiki/VS-Code).
+2. [Learn the language with examples](https://github.com/j-balkovec/Lemma/wiki/Getting-Started).
+3. [Explore calculus workflows](https://github.com/j-balkovec/Lemma/wiki/Calculus-Workflows) and [requirements and case splits](https://github.com/j-balkovec/Lemma/wiki/Requirements-and-Case-Splits).
 
 ## Language reference
 
 | Looking for | Reference |
 | --- | --- |
-| Names, scope, operators and precedence | [Syntax](https://github.com/j-balkovec/Lemma/blob/main/docs/reference/syntax.md) |
-| Trigonometry, logarithms and scalar functions | [Scalar functions](https://github.com/j-balkovec/Lemma/blob/main/docs/reference/scalar-functions.md) |
-| Simplification, substitution and solving | [Algebra](https://github.com/j-balkovec/Lemma/blob/main/docs/reference/algebra.md) |
-| Derivatives, integrals, limits, sums and ODEs | [Calculus](https://github.com/j-balkovec/Lemma/blob/main/docs/reference/calculus.md) |
-| Lists, vectors, matrices and linear algebra | [Structures](https://github.com/j-balkovec/Lemma/blob/main/docs/reference/structures.md) |
-| Conditions, piecewise expressions and assumptions | [Logic and domains](https://github.com/j-balkovec/Lemma/blob/main/docs/reference/logic-domains.md) |
-| Constants and error messages | [Constants](https://github.com/j-balkovec/Lemma/blob/main/docs/reference/constants.md) · [Diagnostics](https://github.com/j-balkovec/Lemma/blob/main/docs/reference/errors.md) |
+| Names, scope, operators and precedence | [Syntax](https://github.com/j-balkovec/Lemma/wiki/Syntax-and-Precedence) |
+| Trigonometry, logarithms and scalar functions | [Scalar functions](https://github.com/j-balkovec/Lemma/wiki/Scalar-Functions) |
+| Simplification, substitution and solving | [Algebra](https://github.com/j-balkovec/Lemma/wiki/Algebra-and-Solving) |
+| Derivatives, integrals, limits, sums and ODEs | [Calculus](https://github.com/j-balkovec/Lemma/wiki/Calculus) |
+| Lists, vectors, matrices and linear algebra | [Structures](https://github.com/j-balkovec/Lemma/wiki/Structures-and-Linear-Algebra) |
+| Conditions, piecewise expressions and assumptions | [Logic and domains](https://github.com/j-balkovec/Lemma/wiki/Logic-and-Domains) |
+| Constants and error messages | [Constants](https://github.com/j-balkovec/Lemma/wiki/Constants) · [Diagnostics](https://github.com/j-balkovec/Lemma/wiki/Diagnostics) |
 
 The reference describes language **v0.12**, which is distinct from the VS Code
 extension version. Each reference example shows its expected result. The
